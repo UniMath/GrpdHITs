@@ -60,7 +60,7 @@ Proof.
     + exact (IHP₁ x).
     + exact (IHP₂ x).
   - exact (λ x, isofhleveldirprod 3 _ _ (IHP₁ (pr1 x)) (IHP₂ (pr2 x))).
-Defined.  
+Defined.
 
 Definition poly_dact
            (P : poly_code)
@@ -185,9 +185,9 @@ Definition endpoint_dact
            (Y : (pr1 X : one_type) → one_type)
            {P Q : poly_code}
            (e : endpoint A P Q)
-           (c : ∏ (x : ⟦ A ⟧ (pr1 X) : one_type),
+           (c : ∏ (x : (⟦ A ⟧) (pr1 X) : one_type),
                 poly_dact A Y x → Y (pr2 X x))
-  : ∏ {z : (⟦ P ⟧ (pr1 X) : one_type)},
+  : ∏ {z : ((⟦ P ⟧) (pr1 X) : one_type)},
     poly_dact P Y z
     →
     poly_dact Q Y (sem_endpoint_one_types e X z)
@@ -360,7 +360,7 @@ Definition homot_endpoint_dact
            {T : poly_code}
            {sl sr : endpoint A Q T}
            (p : homot_endpoint l r al ar sl sr)
-           (c : ∏ (x : ⟦ A ⟧ (pr11 X) : one_type),
+           (c : ∏ (x : (⟦ A ⟧) (pr11 X) : one_type),
                 poly_dact A Y x → Y (pr21 X x))
            (pp : ∏ (j : J)
                    (x : poly_act (S j) (pr11 X : one_type))
@@ -502,7 +502,7 @@ Section DispAlgebraProjections.
         (alg_path X j x)
         Y
         (endpoint_dact (pr11 X) (pr1 Y) (path_left Σ j) (pr12 Y) y)
-        (endpoint_dact (pr11 X) (pr1 Y) (path_right Σ j) (pr12 Y) y) 
+        (endpoint_dact (pr11 X) (pr1 Y) (path_right Σ j) (pr12 Y) y)
     := pr122 Y.
 
   Definition disp_alg_homot
@@ -526,10 +526,10 @@ Section DispAlgebraProjections.
          Y
          (pr2 X j z p_arg)
          (homot_endpoint_dact
-            (homot_left_path Σ j) 
+            (homot_left_path Σ j)
             (pr12 Y) (pr122 Y) zz pp_arg)
          (homot_endpoint_dact
-            (homot_right_path Σ j) 
+            (homot_right_path Σ j)
             (pr12 Y) (pr122 Y) zz pp_arg)
     := pr222 Y.
 End DispAlgebraProjections.
@@ -577,10 +577,10 @@ Definition make_disp_algebra
                   Y
                   (pr2 X j z p_arg)
                   (homot_endpoint_dact
-                     (homot_left_path Σ j) 
+                     (homot_left_path Σ j)
                      c p zz pp_arg)
                   (homot_endpoint_dact
-                     (homot_right_path Σ j) 
+                     (homot_right_path Σ j)
                      c p zz pp_arg))
   : disp_algebra X
   := (Y ,, (c ,, (p ,, h))).

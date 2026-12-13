@@ -208,7 +208,7 @@ Definition preserves_path
      =
      sem_endpoint_UU_natural (path_left Σ j) Hf x
      @ path_alg_path Y j (poly_map (path_source Σ j) _ x).
-  
+
 Section HITPathAlgebraMorProjections.
   Context {Σ : hit_signature}
           {X Y : hit_path_algebra_one_types Σ}
@@ -244,7 +244,7 @@ Definition is_hit_algebra_one_types
            (X : hit_path_algebra_one_types Σ)
   : UU
   := ∏ (j : homot_label Σ)
-       (x : ⟦ homot_point_arg Σ j ⟧ (pr11 X) : one_type)
+       (x : (⟦ homot_point_arg Σ j ⟧) (pr11 X) : one_type)
        (p : sem_endpoint_one_types (homot_path_arg_left Σ j) (pr1 X) x
             =
             sem_endpoint_one_types (homot_path_arg_right Σ j) (pr1 X) x),
@@ -288,7 +288,7 @@ Section HITAlgebraProjections.
       =
       sem_endpoint_one_types (path_right Σ j) _ x
     := path_alg_path (pr1 X) j x.
-  
+
   Definition alg_homot
     : is_hit_algebra_one_types Σ (pr1 X)
     := pr2 X.

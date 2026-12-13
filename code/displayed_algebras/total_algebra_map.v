@@ -94,7 +94,7 @@ Proof.
     + exact (PathOver_inl (IHP₁ x)).
     + exact (PathOver_inr (IHP₂ x)).
   - exact (PathOver_pair (IHP₁ (pr1 x)) (IHP₂ (pr2 x))).
-Defined.      
+Defined.
 
 Definition PathOver_to_PathOver_transport
            {A : UU}
@@ -742,7 +742,7 @@ Defined.
 
 Definition apd_depfun_const
            {A T : UU}
-           (YA : A → UU) 
+           (YA : A → UU)
            {a b : A}
            (t : T)
            {aa : YA a}
@@ -1814,7 +1814,7 @@ Proof.
   apply idpath.
 Qed.
 
-    
+
 Definition apd_depfun2
            {A : UU} {B : UU}
            (YA : A → UU)
@@ -2291,7 +2291,7 @@ Proof.
              (inversePathOver_PathOver_square
                 (poly_dact_TotalPathToPathOver_idpath _ _))))
        (PathOver_square_id_left _)).
-Qed.  
+Qed.
 
 (** Now we show that a section of the projection gives rise to a dependent map to `Y` *)
 Section SectionToDispAlgMap.
@@ -2304,7 +2304,7 @@ Section SectionToDispAlgMap.
                  !(eqtohomot p_path ((pr211 X) x)) @ maponpaths pr1 ((pr121 (pr1 f)) x)
                  =
                  maponpaths (pr211 X) (! poly_pr1_is_id (pr111 f) p_path x)).
-   
+
   Definition section_to_disp_alg_map_comp
     : ∏ x : alg_carrier X, Y x
     := transport_depmap
@@ -2338,7 +2338,7 @@ Section SectionToDispAlgMap.
       apply pathsinv0r.
     }
     apply pathsinv0l.
-  Qed.    
+  Qed.
 
   Definition section_to_disp_alg_map_constr
              (x : poly_act (point_constr Σ) (alg_carrier X))
@@ -2455,7 +2455,7 @@ Section SectionToDispAlgMap.
     - apply idpath.
     - induction x as [x | x].
       + refine (@PathOver_square_1_type
-                  (⟦ P₁ + P₂ ⟧ (pr111 X)) (poly_dact (P₁ + P₂) (pr1 Y))
+                  ((⟦ P₁ + P₂ ⟧) (pr111 X)) (poly_dact (P₁ + P₂) (pr1 Y))
                   _ _ _
                   _ _ _ _ _ _ _ _ _ _ _
                   (PathOver_square_path_right
@@ -2466,7 +2466,7 @@ Section SectionToDispAlgMap.
         simpl.
         apply path_assoc.
       + refine (@PathOver_square_1_type
-                  (⟦ P₁ + P₂ ⟧ (pr111 X)) (poly_dact (P₁ + P₂) (pr1 Y))
+                  ((⟦ P₁ + P₂ ⟧) (pr111 X)) (poly_dact (P₁ + P₂) (pr1 Y))
                   _ _ _
                   _ _ _ _ _ _ _ _ _ _ _
                   (PathOver_square_path_right
@@ -2477,7 +2477,7 @@ Section SectionToDispAlgMap.
         simpl.
         apply path_assoc.
     - refine (@PathOver_square_1_type
-                (⟦ P₁ * P₂ ⟧ (pr111 X)) (poly_dact (P₁ * P₂) (pr1 Y))
+                ((⟦ P₁ * P₂ ⟧) (pr111 X)) (poly_dact (P₁ * P₂) (pr1 Y))
                 _ _ _
                 _ _ _ _ _ _ _ _ _ _ _
                 (PathOver_square_path_right
@@ -2499,7 +2499,7 @@ Section SectionToDispAlgMap.
                (pathscomp0rid _)
                (pathscomp0rid _)).
   Qed.
-    
+
   Definition inv_apd_section_endpoint_id
              (P : poly_code)
              (x : poly_act P (alg_carrier X))
@@ -2526,7 +2526,7 @@ Section SectionToDispAlgMap.
     exact (PathOver_square_concat
              (PathOver_square_id_left _)
              ((@PathOver_square_1_type
-                 (⟦ P ⟧ (pr111 X)) (poly_dact P (pr1 Y))
+                 ((⟦ P ⟧) (pr111 X)) (poly_dact P (pr1 Y))
                  _ _ _
                  _ _ _ _ _ _ _ _ _ _ _
                  (PathOver_square_concat
@@ -2617,7 +2617,7 @@ Section SectionToDispAlgMap.
            (transport_depmap (λ z, pr2 ((pr111 f) z)) p_path)
            x)
     := transportf_poly_pr1_is_id x.
-  
+
   Definition poly_dact_PathOver_transport_transportf_poly_pr1_is_id_PathOver
              {P : poly_code}
              (x : poly_act P (alg_carrier X))
@@ -2639,7 +2639,7 @@ Section SectionToDispAlgMap.
     - induction x as [x | x].
       + apply PathOver_square_idpath_r.
         refine (@PathOver_square_1_type
-                 (⟦ P₁ + P₂ ⟧ (pr111 X)) (poly_dact (P₁ + P₂) (pr1 Y))
+                 ((⟦ P₁ + P₂ ⟧) (pr111 X)) (poly_dact (P₁ + P₂) (pr1 Y))
                  _ _ _
                  _ _ _ _ _ _ _ _ _ _ _
                  (PathOver_square_concat
@@ -2667,7 +2667,7 @@ Section SectionToDispAlgMap.
                  _).
       + apply PathOver_square_idpath_r.
         refine (@PathOver_square_1_type
-                 (⟦ P₁ + P₂ ⟧ (pr111 X)) (poly_dact (P₁ + P₂) (pr1 Y))
+                 ((⟦ P₁ + P₂ ⟧) (pr111 X)) (poly_dact (P₁ + P₂) (pr1 Y))
                  _ _ _
                  _ _ _ _ _ _ _ _ _ _ _
                  (PathOver_square_concat
@@ -2695,7 +2695,7 @@ Section SectionToDispAlgMap.
                  _).
     - apply PathOver_square_idpath_r.
       refine (@PathOver_square_1_type
-                (⟦ P₁ * P₂ ⟧ (pr111 X)) (poly_dact (P₁ * P₂) (pr1 Y))
+                ((⟦ P₁ * P₂ ⟧) (pr111 X)) (poly_dact (P₁ * P₂) (pr1 Y))
                 _ _ _
                 _ _ _ _ _ _ _ _ _ _ _
                 (PathOver_square_concat
@@ -2777,7 +2777,7 @@ Section SectionToDispAlgMap.
               _).
     apply poly_dact_PathOver_transport_transportf_poly_pr1_is_id_PathOver.
   Qed.
-  
+
   Definition inv_apd_section_endpoint_comp
              {P Q R : poly_code}
              {e₁ : endpoint (point_constr Σ) P Q}
@@ -2972,10 +2972,10 @@ Section SectionToDispAlgMap.
              (endpoint_dact (pr11 X) (pr1 Y) e (disp_alg_constr Y))
              (transportf_poly_pr1_is_id x))).
   Proof.
-    simpl.    
+    simpl.
     apply PathOver_idpath.
   Qed.
-    
+
   Definition inv_apd_section_endpoint_spec_help
              {P Q : poly_code}
              (e : endpoint (point_constr Σ) P Q)
@@ -3000,7 +3000,7 @@ Section SectionToDispAlgMap.
       apply PathOver_square_idpath_r.
       exact
         (@PathOver_square_1_type
-           (⟦ P ⟧ (pr111 X)) (poly_dact P (pr1 Y)) _ _ _ _ _ _ _ _ _ _ _ _ _ _
+           ((⟦ P ⟧) (pr111 X)) (poly_dact P (pr1 Y)) _ _ _ _ _ _ _ _ _ _ _ _ _ _
            (PathOver_square_concat
               (inv_apd_section_endpoint_id P x)
               (apd_depfun_idfun
@@ -3008,7 +3008,7 @@ Section SectionToDispAlgMap.
     - (* Composition *)
       apply PathOver_square_idpath_r.
       refine (@PathOver_square_1_type
-               (⟦ R ⟧ (pr111 X)) (poly_dact R (pr1 Y))
+               ((⟦ R ⟧) (pr111 X)) (poly_dact R (pr1 Y))
                _ _ _
                _ _ _ _ _ _ _ _ _ _ _
                (PathOver_square_concat
@@ -3084,27 +3084,27 @@ Section SectionToDispAlgMap.
     - (* Left inclusion *)
       apply PathOver_square_idpath_r.
       exact (@PathOver_square_1_type
-               (⟦ P + Q ⟧ (pr111 X)) (poly_dact (P + Q) (pr1 Y))
+               ((⟦ P + Q ⟧) (pr111 X)) (poly_dact (P + Q) (pr1 Y))
                _ _ _
                _ _ _ _ _ _ _ _ _ _ _
                (PathOver_square_concat
-                  (inv_apd_section_endpoint_id (P + Q) (inl x))  
+                  (inv_apd_section_endpoint_id (P + Q) (inl x))
                   (apd_dep_inl_fun
                      (poly_pr2_is_poly_dmap (pr111 f) p_path x)))).
     - (* Right inclusion *)
       apply PathOver_square_idpath_r.
       exact (@PathOver_square_1_type
-               (⟦ P + Q ⟧ (pr111 X)) (poly_dact (P + Q) (pr1 Y))
+               ((⟦ P + Q ⟧) (pr111 X)) (poly_dact (P + Q) (pr1 Y))
                _ _ _
                _ _ _ _ _ _ _ _ _ _ _
                (PathOver_square_concat
-                  (inv_apd_section_endpoint_id (P + Q) (inr x))  
+                  (inv_apd_section_endpoint_id (P + Q) (inr x))
                   (apd_dep_inr_fun
                      (poly_pr2_is_poly_dmap (pr111 f) p_path x)))).
     - (* Left projection *)
       apply PathOver_square_idpath_r.
       exact (@PathOver_square_1_type
-               (⟦ P ⟧ (pr111 X)) (poly_dact P (pr1 Y))
+               ((⟦ P ⟧) (pr111 X)) (poly_dact P (pr1 Y))
                _ _ _
                _ _ _ _ _ _ _ _ _ _ _
                (PathOver_square_concat
@@ -3113,7 +3113,7 @@ Section SectionToDispAlgMap.
     - (* Right projection *)
       apply PathOver_square_idpath_r.
       exact (@PathOver_square_1_type
-               (⟦ Q ⟧ (pr111 X)) (poly_dact Q (pr1 Y))
+               ((⟦ Q ⟧) (pr111 X)) (poly_dact Q (pr1 Y))
                _ _ _
                _ _ _ _ _ _ _ _ _ _ _
                (PathOver_square_concat
@@ -3122,7 +3122,7 @@ Section SectionToDispAlgMap.
     - (* Pairing *)
       apply PathOver_square_idpath_r.
       refine (@PathOver_square_1_type
-               (⟦ Q * R ⟧ (pr111 X)) (poly_dact (Q * R) (pr1 Y))
+               ((⟦ Q * R ⟧) (pr111 X)) (poly_dact (Q * R) (pr1 Y))
                _ _ _
                _ _ _ _ _ _ _ _ _ _ _
                (PathOver_square_concat
@@ -3184,7 +3184,7 @@ Section SectionToDispAlgMap.
     apply PathOver_square_idpath_r.
     simple refine
            (@PathOver_square_1_type
-              (⟦ Q ⟧ (pr111 X)) _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+              ((⟦ Q ⟧) (pr111 X)) _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
               (PathOver_square_concat
                  _
                  (apd_depfun_inv _ _ _ _))).
@@ -3470,7 +3470,7 @@ Section SectionToDispAlgMap.
                 _).
       exact (composePathOver_assocl _ _ _).
     Qed.
-    
+
     Definition apd_section_to_disp_alg_map₅
       : PathOver_square
           Y
@@ -3497,7 +3497,7 @@ Section SectionToDispAlgMap.
                 (apd_depfun
                    (poly_dact (path_source Σ j) (pr1 Y)) Y
                    (@endpoint_dact
-                      (point_constr Σ) (pr11 X) (pr1 Y) 
+                      (point_constr Σ) (pr11 X) (pr1 Y)
                       (path_source Σ j) I (path_right Σ j) (pr12 Y))
                    (poly_pr2_is_poly_dmap (pr111 f) p_path x))))
           (disp_alg_path
@@ -3522,7 +3522,7 @@ Section SectionToDispAlgMap.
           (apd_depfun
              _ Y
              (@endpoint_dact
-                (point_constr Σ) (pr11 X) (pr1 Y) (path_source Σ j) I 
+                (point_constr Σ) (pr11 X) (pr1 Y) (path_source Σ j) I
                 (path_left Σ j) (pr12 Y))
              (inversePathOver (poly_pr2_is_poly_dmap (pr111 f) p_path x)))
           (endpoint_dact_natural (path_left Σ j) section_to_disp_alg_map_constr x)
@@ -3577,7 +3577,7 @@ Section SectionToDispAlgMap.
              (apd_depfun
                 _ Y
                 (@endpoint_dact
-                   (point_constr Σ) (pr11 X) (pr1 Y) 
+                   (point_constr Σ) (pr11 X) (pr1 Y)
                    (path_source Σ j) I (path_right Σ j) (pr12 Y))
                 (poly_pr2_is_poly_dmap (pr111 f) p_path x)))
           (idpath _)
@@ -3597,9 +3597,9 @@ Section SectionToDispAlgMap.
              (apd_depfun
                 _ Y
                 (@endpoint_dact
-                   (point_constr Σ) (pr11 X) (pr1 Y) 
+                   (point_constr Σ) (pr11 X) (pr1 Y)
                    (path_source Σ j) I (path_right Σ j) (pr12 Y))
-                (poly_pr2_is_poly_dmap (pr111 f) p_path x)))   
+                (poly_pr2_is_poly_dmap (pr111 f) p_path x)))
           (endpoint_dact_natural (path_right Σ j) section_to_disp_alg_map_constr x)
           (idpath _).
     Proof.
@@ -3611,7 +3611,7 @@ Section SectionToDispAlgMap.
                      (inv_apd_section_endpoint_spec (path_right Σ j) x)
                      (pr2 apd_section_to_disp_alg_map₆_right_inv₂)))).
     Qed.
-    
+
     Definition apd_section_to_disp_alg_map₆_right
       : ∑ p,
         PathOver_square
@@ -3621,7 +3621,7 @@ Section SectionToDispAlgMap.
           (apd_depfun
              _ Y
              (@endpoint_dact
-                (point_constr Σ) (pr11 X) (pr1 Y) 
+                (point_constr Σ) (pr11 X) (pr1 Y)
                 (path_source Σ j) I (path_right Σ j) (pr12 Y))
              (poly_pr2_is_poly_dmap (pr111 f) p_path x))
           (idpath _)
@@ -3631,7 +3631,7 @@ Section SectionToDispAlgMap.
       exact (inversePathOver_PathOver_square_inj
                (pr2 apd_section_to_disp_alg_map₆_right_inv)).
     Qed.
-    
+
     Definition apd_section_to_disp_alg_map₆
       : PathOver_square
           Y
@@ -3664,7 +3664,7 @@ Section SectionToDispAlgMap.
                 (apd_depfun
                    (poly_dact (path_source Σ j) (pr1 Y)) Y
                    (@endpoint_dact
-                      (point_constr Σ) (pr11 X) (pr1 Y) 
+                      (point_constr Σ) (pr11 X) (pr1 Y)
                       (path_source Σ j) I (path_right Σ j) (pr12 Y))
                    (poly_pr2_is_poly_dmap (pr111 f) p_path x))))
           (endpoint_dact_natural (path_left Σ j) section_to_disp_alg_map_constr x)
@@ -3680,7 +3680,7 @@ Section SectionToDispAlgMap.
                     (poly_map (path_source Σ j) (pr111 f) x)))
            apd_section_to_disp_alg_map₆_left
            (pr2 apd_section_to_disp_alg_map₆_right).
-    
+
     Definition apd_section_to_disp_alg_map
       : PathOver_square
           Y
@@ -3712,7 +3712,7 @@ Section SectionToDispAlgMap.
                           apd_section_to_disp_alg_map₅)))))).
     Qed.
   End Apd.
-  
+
   Definition section_to_disp_alg_map
     : disp_algebra_map Y.
   Proof.
@@ -3908,7 +3908,7 @@ Section SectionOfIdToDispAlgMap.
     refine (!(path_assoc _ _ _) @ _).
     apply section_to_disp_alg_map_alt_help.
   Qed.
-  
+
   Definition section_to_disp_alg_map_alt
     : disp_algebra_map Y.
   Proof.
