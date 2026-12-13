@@ -90,7 +90,7 @@ Definition concat_globe_over
            {qq : PathOver q y₁ y₂}
            {rr : PathOver r y₁ y₂}
            (gg₁ : globe_over Y g₁ pp qq)
-           (gg₂ : globe_over Y g₂ qq rr) 
+           (gg₂ : globe_over Y g₂ qq rr)
   : globe_over Y (g₁ @ g₂) pp rr.
 Proof.
   induction g₁, g₂.
@@ -163,7 +163,7 @@ Definition globe_over_compose_right
            {X : UU}
            {Y : X → UU}
            {x₁ x₂ x₃ : X}
-           {p₁ p₂ : x₁ = x₂} {q : x₂ = x₃} 
+           {p₁ p₂ : x₁ = x₂} {q : x₂ = x₃}
            {y₁ : Y x₁} {y₂ : Y x₂} {y₃ : Y x₃}
            {pp₁ : PathOver p₁ y₁ y₂}
            {pp₂ : PathOver p₂ y₁ y₂}
@@ -333,7 +333,7 @@ Definition globe_over_move_globe
            {X : UU}
            {Y : X → UU}
            {x₁ x₂ : X}
-           {p₁ p₂ : x₁ = x₂} 
+           {p₁ p₂ : x₁ = x₂}
            {y₁ : Y x₁} {y₂ : Y x₂}
            {pp₁ : PathOver p₁ y₁ y₂}
            {pp₂ : PathOver p₂ y₁ y₂}
@@ -351,7 +351,7 @@ Definition globe_over_move_globe_one_type
            (HX : isofhlevel 3 X)
            {Y : X → UU}
            {x₁ x₂ : X}
-           {p₁ p₂ : x₁ = x₂} 
+           {p₁ p₂ : x₁ = x₂}
            {y₁ : Y x₁} {y₂ : Y x₂}
            {pp₁ : PathOver p₁ y₁ y₂}
            {pp₂ : PathOver p₂ y₁ y₂}
@@ -362,7 +362,7 @@ Proof.
   use globe_over_move_globe.
   - exact g₁.
   - exact (pr1 (HX x₁ x₂ p₁ p₂ g₁ g₂)).
-  - exact gg.    
+  - exact gg.
 Qed.
 
 Definition TotalPathToPathOver
@@ -453,7 +453,7 @@ Proof.
   induction p₁, p₂, q₁, q₂.
   apply idpath.
 Defined.
-  
+
 Definition maponpaths_pr1_PathOverToTotalPath
            {X : UU}
            {Y : X → UU}
@@ -530,7 +530,7 @@ Proof.
   unfold globe in *.
   induction pp ; simpl in *.
   use globe_over_move_globe_one_type.
-  { apply (⟦ P₁ ⟧ _). }
+  { apply ((⟦ P₁ ⟧) _). }
   { apply idpath. }
   simpl.
   unfold globe_over in *.
@@ -565,7 +565,7 @@ Proof.
   unfold globe in *.
   induction pp ; simpl in *.
   use globe_over_move_globe_one_type.
-  { apply (⟦ P₂ ⟧ _). }
+  { apply ((⟦ P₂ ⟧) _). }
   { apply idpath. }
   simpl.
   unfold globe_over in *.
@@ -724,7 +724,7 @@ Proof.
   unfold globe in *.
   induction pp ; simpl in *.
   use globe_over_move_globe_one_type.
-  { apply (⟦ P₁ + P₂ ⟧ _). }
+  { apply ((⟦ P₁ + P₂ ⟧) _). }
   { apply idpath. }
   simpl.
   unfold globe_over in *.
@@ -798,7 +798,7 @@ Proof.
   unfold globe in *.
   induction pp ; simpl in *.
   use globe_over_move_globe_one_type.
-  { apply (⟦ P₁ + P₂ ⟧ _). }
+  { apply ((⟦ P₁ + P₂ ⟧) _). }
   { apply idpath. }
   simpl.
   unfold globe_over in *.
@@ -926,7 +926,7 @@ Qed.
 
 Definition apd2_globe_over
            {A B : UU}
-           {YA : A → UU} {YB : B → UU} 
+           {YA : A → UU} {YB : B → UU}
            {f : A → B}
            (ff : ∏ (a : A), YA a → YB (f a))
            {a₁ a₂ : A}

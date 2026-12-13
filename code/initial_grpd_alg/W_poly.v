@@ -45,7 +45,7 @@ Proof.
   induction p.
   apply idpath.
 Defined.
-           
+
 Definition sum_fam
            {X₁ X₂ : UU}
            (Y₁ : X₁ → UU)
@@ -199,7 +199,7 @@ Definition interpret_container
   : UU
   := ∑ (s : shapes C), positions C s → X.
 
-Notation "⟦ C ⟧ X" := (interpret_container C X) (at level 70) : container_scope.
+Notation "⟦ C ⟧ X" := (interpret_container C X) (at level 48) : container_scope.
 
 Definition cpair
            (C : container)
@@ -792,7 +792,7 @@ Proof.
   apply transportf_paths.
   apply maponpathscomp.
 Qed.
-    
+
 Definition poly_initial_ind_comp
            (P : poly_code)
            (Y : poly_initial P → UU)

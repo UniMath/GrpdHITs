@@ -184,7 +184,7 @@ Proof.
   induction p.
   induction q.
   apply idpath.
-Defined.  
+Defined.
 
 Definition maponpaths_dirprodf_path
            {X₁ X₂ X₃ Y₁ Y₂ Y₃ : UU}
@@ -489,4 +489,4 @@ Proof.
   - split ; intros ; apply one_type_2cell_iso.
 Defined.
 
-Notation "⟦ P ⟧" := (sem_poly_one_types P).
+Notation "⟦ P ⟧" := (sem_poly_one_types P) (at level 48).

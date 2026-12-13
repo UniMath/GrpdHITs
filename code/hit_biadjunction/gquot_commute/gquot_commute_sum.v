@@ -84,7 +84,7 @@ Section GQuotSum.
     - exact (gquot_inl_grpd (IHP₁ X z)).
     - exact (gquot_inr_grpd (IHP₂ X z)).
   Defined.
-  
+
   Definition gquot_inl_grpd_gquot_functor
              {X Y : grpd_bicat}
              (f : X --> Y)
@@ -122,7 +122,7 @@ Section GQuotSum.
   Definition sum_gquot_data_nat_inl
              {X Y : grpd_bicat}
              (f : X --> Y)
-             (z : ⟦ P₁ ⟧ (gquot_psfunctor X) : one_type)
+             (z : (⟦ P₁ ⟧) (gquot_psfunctor X) : one_type)
     : # (comp_psfunctor gquot_psfunctor ⦃ P₁ + P₂ ⦄) f (gquot_inl_grpd (IHP₁ X z))
       =
       sum_gquot_data_comp Y (inl (# (⟦ P₁ ⟧) (gquot_functor_map f) z)).
@@ -168,7 +168,7 @@ Section GQuotSum.
   Definition sum_gquot_data_nat_inr
              {X Y : grpd_bicat}
              (f : X --> Y)
-             (z : ⟦ P₂ ⟧ (gquot_psfunctor X) : one_type)
+             (z : (⟦ P₂ ⟧) (gquot_psfunctor X) : one_type)
     : # (comp_psfunctor gquot_psfunctor ⦃ P₁ + P₂ ⦄) f (gquot_inr_grpd (IHP₂ X z))
       =
       sum_gquot_data_comp Y (inr (# (⟦ P₂ ⟧) (gquot_functor_map f) z)).
@@ -192,7 +192,7 @@ Section GQuotSum.
         * exact (sum_gquot_data_nat_inr f z).
       + apply one_type_2cell_iso.
   Defined.
-  
+
   Definition sum_gquot_naturality_help_inl
              {X Y : grpd_bicat}
              {f g : grpd_bicat ⟦ X, Y ⟧}
@@ -217,7 +217,7 @@ Section GQuotSum.
     - intro.
       exact (gtrunc _ _ _ _ _).
   Qed.
-  
+
   Definition sum_gquot_naturality_help_inr
              {X Y : grpd_bicat}
              {f g : grpd_bicat ⟦ X, Y ⟧}
@@ -283,12 +283,12 @@ Section GQuotSum.
     - intro.
       exact (gtrunc _ _ _ _ _).
   Qed.
-  
+
   Definition sum_gquot_pstrans_comp_inl_help
              {X Y Z : grpd_bicat}
              (f : X --> Y) (g : Y --> Z)
              {x y : gquot (⦃ P₁ ⦄ Y)}
-             (p : x = y)             
+             (p : x = y)
     : maponpaths
         (gquot_functor_map (# ⦃ P₁ + P₂ ⦄ g))
         (maponpaths gquot_inl_grpd p)
@@ -306,7 +306,7 @@ Section GQuotSum.
     refine (!_).
     apply pathscomp0rid.
   Qed.
-  
+
   Definition sum_gquot_pstrans_comp_inl_help_two
              {X Y Z : grpd_bicat}
              (f : X --> Y) (g : Y --> Z)
@@ -324,7 +324,7 @@ Section GQuotSum.
            (poly_act_functor P₁ g)
            z
     @ gquot_functor_cell
-           (poly_act_functor_composition P₁ f g) 
+           (poly_act_functor_composition P₁ f g)
            z)
     =
       (gquot_functor_composition
@@ -352,7 +352,7 @@ Section GQuotSum.
              {X Y Z : grpd_bicat}
              (f : X --> Y) (g : Y --> Z)
              {x y : gquot (⦃ P₂ ⦄ Y)}
-             (p : x = y)             
+             (p : x = y)
     : maponpaths
         (gquot_functor_map (# ⦃ P₁ + P₂ ⦄ g))
         (maponpaths gquot_inr_grpd p)
@@ -388,7 +388,7 @@ Section GQuotSum.
            (poly_act_functor P₂ g)
            z
     @ gquot_functor_cell
-           (poly_act_functor_composition P₂ f g) 
+           (poly_act_functor_composition P₂ f g)
            z)
     =
       (gquot_functor_composition
